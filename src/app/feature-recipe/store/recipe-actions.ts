@@ -1,7 +1,7 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import {
     ICreateRecipe,
-    IRecipe,
+    IRecipeRes,
     IRecipeQuery,
     IUpdateRecipe,
 } from '../utils/recipe.interface';
@@ -11,15 +11,15 @@ export const recipeActions = createActionGroup({
     source: 'recipeActions',
     events: {
         getAllRecipes: props<{ query: IRecipeQuery }>(),
-        getAllRecipesSuccess: props<{ recipeList: IRecipe[] }>(),
+        getAllRecipesSuccess: props<{ recipeList: IRecipeRes[] }>(),
         getAllRecipesFailure: props<{ errors: IBackendErrors }>(),
 
         getRecipeById: props<{ recipeId: string }>(),
-        getRecipeByIdSuccess: props<{ recipe: IRecipe }>(),
+        getRecipeByIdSuccess: props<{ recipe: IRecipeRes }>(),
         getRecipeByIdFailure: props<{ errors: IBackendErrors }>(),
 
         createRecipe: props<{ recipe: ICreateRecipe }>(),
-        createRecipeSuccess: props<{ recipe: IRecipe }>(),
+        createRecipeSuccess: props<{ recipe: IRecipeRes }>(),
         createRecipeFailure: props<{ errors: IBackendErrors }>(),
 
         deleteRecipeById: props<{ recipeId: string }>(),
@@ -27,11 +27,11 @@ export const recipeActions = createActionGroup({
         deleteRecipeByIdFailure: props<{ errors: IBackendErrors }>(),
 
         updateRecipeById: props<{ recipe: IUpdateRecipe }>(),
-        updateRecipeByIdSuccess: props<{ recipe: IRecipe }>(),
+        updateRecipeByIdSuccess: props<{ recipe: IRecipeRes }>(),
         updateRecipeByIdFailure: props<{ errors: IBackendErrors }>(),
 
         recommendRecipeById: props<{ recipeId: string }>(),
-        recommendRecipeByIdSuccess: props<{ recipe: IRecipe }>(),
+        recommendRecipeByIdSuccess: props<{ recipe: IRecipeRes }>(),
         recommendRecipeByIdFailure: props<{ errors: IBackendErrors }>(),
     },
 });

@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { combineLatest, tap } from 'rxjs';
 import { ModalComponent } from '@app/ui';
 import { selectCurrentUser } from '@app/data-access';
-import { IRecipe } from '@app/feature-recipe/utils/recipe.interface';
+import { IRecipeRes } from '@app/feature-recipe/utils/recipe.interface';
 import { Store } from '@ngrx/store';
 import { recipeActions } from '@app/feature-recipe/store/recipe-actions';
 import {
@@ -28,7 +28,7 @@ export class RecipeDetailComponent implements OnInit {
     @Input() id!: string; // implicit input from routing
 
     // main entity
-    currRecipe!: IRecipe | null;
+    currRecipe!: IRecipeRes | null;
     data$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         recipe: this.store.select(selectRecipe),
@@ -38,7 +38,7 @@ export class RecipeDetailComponent implements OnInit {
         tap((data) => {
             this.currRecipe = data.recipe;
             this.isRecommendedByCurrUser = !!data.recipe?.recommendList?.some(
-                (x) => x._id === data.currUser?._id,
+                (id) => id === data.currUser?._id,
             );
         }),
     );
@@ -59,7 +59,7 @@ export class RecipeDetailComponent implements OnInit {
     }
 
     modifyEntity(action: RecipeUserInteractionType) {
-        if (!this.currRecipe?._id) return;
+        if (!this.currRecipe?.id) return;
         switch (action) {
             case 'deleteDialog':
                 this.showModal = true;
@@ -67,14 +67,14 @@ export class RecipeDetailComponent implements OnInit {
             case 'delete':
                 this.store.dispatch(
                     recipeActions.deleteRecipeById({
-                        recipeId: this.currRecipe._id,
+                        recipeId: this.currRecipe.id,
                     }),
                 );
                 break;
             case 'recommend':
                 this.store.dispatch(
                     recipeActions.recommendRecipeById({
-                        recipeId: this.currRecipe._id,
+                        recipeId: this.currRecipe.id,
                     }),
                 );
                 break;

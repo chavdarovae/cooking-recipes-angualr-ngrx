@@ -10,3 +10,15 @@ export interface IAppMenuItem {
 export interface IBackendErrors {
     [key: string]: string;
 }
+
+export interface IGenericListRes<T> {
+    data: T[];
+    metaData: IMetaDataListRes;
+}
+
+export interface IMetaDataListRes {
+    page: number;
+    pageSize: number;
+    total: number;
+    sort?: string;
+}

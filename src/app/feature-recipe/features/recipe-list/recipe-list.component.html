@@ -13,7 +13,7 @@
         </form>
 
         <div class="card-container">
-            @for (recipe of data.recipeList; track recipe._id) {
+            @for (recipe of data?.recipeList; track recipe.id) {
                 <rcp-card [recipe]="recipe"></rcp-card>
             }
         </div>

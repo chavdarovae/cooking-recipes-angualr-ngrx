@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, inject, OnInit, Signal } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { RecipeService } from '@app/feature-recipe/data-access/recipe.service';
@@ -9,7 +9,6 @@ import {
     selectValidatonErrors,
 } from '@app/feature-recipe/store/recipe-reducers';
 import { CardComponent } from '@app/feature-recipe/ui/card-component.ts/card.component';
-import { IRecipe } from '@app/feature-recipe/utils/recipe.interface';
 import { RecipeQuery } from '@app/feature-recipe/utils/recipe.models';
 import { InputFieldComponent } from '@app/ui';
 import { Store } from '@ngrx/store';
@@ -41,7 +40,7 @@ export class RecipeListComponent implements OnInit {
         this.store.dispatch(recipeActions.getAllRecipes({ query: this.query }));
     }
 
-    onSearchStringChange(searchStr: string) {
+    protected onSearchStringChange(searchStr: string) {
         const query = { ...this.query, search: searchStr };
         this.store.dispatch(recipeActions.getAllRecipes({ query }));
     }

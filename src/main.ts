@@ -1,4 +1,4 @@
-import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app';
 import {
     importProvidersFrom,
@@ -10,7 +10,6 @@ import {
     provideRouter,
     RouterModule,
     withComponentInputBinding,
-    withRouterConfig,
 } from '@angular/router';
 import { APP_ROUTES } from '@app/app.routes';
 import { provideState, provideStore } from '@ngrx/store';

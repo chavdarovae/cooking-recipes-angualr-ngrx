@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IRecipe } from '@app/feature-recipe/utils/recipe.interface';
+import { IRecipeRes } from '@app/feature-recipe/utils/recipe.interface';
 
 @Component({
     selector: 'rcp-card',
@@ -11,5 +11,5 @@ import { IRecipe } from '@app/feature-recipe/utils/recipe.interface';
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CardComponent {
-    recipe = input<IRecipe>();
+    recipe = input<IRecipeRes>();
 }
