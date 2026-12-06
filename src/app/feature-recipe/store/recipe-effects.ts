@@ -15,9 +15,9 @@ export const getAllRecipesEffect = createEffect(
             ofType(recipeActions.getAllRecipes),
             switchMap(({ query }) => {
                 return recipeService.getAllRecipes(query).pipe(
-                    map((recipeRes: IGenericListRes<IRecipeRes>) => {
+                    map((res: IGenericListRes<IRecipeRes>) => {
                         return recipeActions.getAllRecipesSuccess({
-                            recipeList: recipeRes.data,
+                            recipeListRes: res,
                         });
                     }),
                     catchError((err: HttpErrorResponse) => {

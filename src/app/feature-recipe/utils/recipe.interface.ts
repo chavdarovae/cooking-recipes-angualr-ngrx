@@ -1,9 +1,10 @@
-import { IBackendErrors } from '@app/utils';
+import { IBackendErrors, IGenericListRes } from '@app/utils';
 
 export interface IRecipeState {
     isLoading: boolean;
     validatonErrors: IBackendErrors | null;
     recipeList: IRecipeRes[] | null;
+    recipeListRes: IGenericListRes<IRecipeRes> | null;
     recipe: IRecipeRes | null;
 }
 

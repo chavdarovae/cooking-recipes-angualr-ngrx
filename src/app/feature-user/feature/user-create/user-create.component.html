@@ -24,7 +24,7 @@
             <clt-input-select
                 label="Role"
                 modelName="role"
-                [selectList]="userRolesEnum"
+                [selectListEnum]="userRolesEnum"
                 [inpValue]="currUser.role"
                 [selectEcceptions]="[userRolesEnum.GUEST]"
                 (onSelectChanged)="currUser.role = $event">

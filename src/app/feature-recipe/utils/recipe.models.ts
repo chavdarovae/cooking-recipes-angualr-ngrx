@@ -1,3 +1,4 @@
+import { MetaDataReqModel } from '@app/utils/models/generic.models';
 import {
     ICreateRecipe,
     IRecipeQuery,
@@ -48,12 +49,14 @@ export class RecipeCreateEditModel {
     }
 }
 
-export class RecipeQuery implements IRecipeQuery {
-    search?: string;
-    owner?: string;
-
-    constructor(search?: string, owner?: string) {
-        this.search = search;
-        this.owner = owner;
+export class RecipeQuery extends MetaDataReqModel {
+    constructor(
+        public search?: string,
+        public owner?: string,
+        page?: string | number,
+        pageSize?: string | number,
+        sort?: string,
+    ) {
+        super(page, pageSize, sort);
     }
 }

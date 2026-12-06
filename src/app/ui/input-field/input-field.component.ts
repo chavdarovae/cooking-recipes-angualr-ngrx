@@ -34,11 +34,11 @@ import {
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputFieldComponent implements AfterViewInit {
+    @Input() inpValue!: string | undefined;
     @Input() isTypeAhead!: boolean;
     @Input() isDisabled!: boolean;
     @Input() label!: string;
     @Input() modelName!: string;
-    @Input() inpValue!: string;
     @Input() isRequired!: boolean;
     @Input() minLength!: number;
     @Input() maxLength!: number;

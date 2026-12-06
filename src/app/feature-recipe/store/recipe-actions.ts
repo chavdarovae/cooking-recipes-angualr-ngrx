@@ -5,13 +5,15 @@ import {
     IRecipeQuery,
     IUpdateRecipe,
 } from '../utils/recipe.interface';
-import { IBackendErrors } from '@app/utils';
+import { IBackendErrors, IGenericListRes } from '@app/utils';
 
 export const recipeActions = createActionGroup({
     source: 'recipeActions',
     events: {
         getAllRecipes: props<{ query: IRecipeQuery }>(),
-        getAllRecipesSuccess: props<{ recipeList: IRecipeRes[] }>(),
+        getAllRecipesSuccess: props<{
+            recipeListRes: IGenericListRes<IRecipeRes>;
+        }>(),
         getAllRecipesFailure: props<{ errors: IBackendErrors }>(),
 
         getRecipeById: props<{ recipeId: string }>(),

@@ -15,7 +15,7 @@
             <clt-input-select
                 modelName="role"
                 placeholder="All roles"
-                [selectList]="userRolesEnum"
+                [selectListEnum]="userRolesEnum"
                 [inpValue]="query.role"
                 [selectEcceptions]="[userRolesEnum.GUEST]"
                 (onSelectChanged)="query.role = $event; onSearchQueryChange()">
