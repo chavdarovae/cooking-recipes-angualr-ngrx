@@ -1,5 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject, Input, OnInit } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    effect,
+    inject,
+    input,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { combineLatest, tap } from 'rxjs';
 import { ModalComponent } from '@app/ui';
@@ -20,16 +26,18 @@ type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
     standalone: true,
     templateUrl: './recipe-detail.component.html',
     styleUrl: './recipe-detail.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterLink, ModalComponent, AsyncPipe],
 })
-export class RecipeDetailComponent implements OnInit {
+export class RecipeDetailComponent {
     private store = inject(Store);
 
-    @Input() id!: string; // implicit input from routing
+    // implicit input from routing
+    readonly id = input<string>();
 
     // main entity
-    currRecipe!: IRecipeRes | null;
-    data$ = combineLatest({
+    protected currRecipe!: IRecipeRes | null;
+    protected store$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         recipe: this.store.select(selectRecipe),
         backendErrors: this.store.select(selectValidatonErrors),
@@ -44,21 +52,27 @@ export class RecipeDetailComponent implements OnInit {
     );
 
     // auxiliary variables
-    showModal = false;
-    isRecommendedByCurrUser!: boolean;
+    protected showModal = false;
+    protected isRecommendedByCurrUser!: boolean;
 
-    ngOnInit(): void {
-        this.store.dispatch(recipeActions.getRecipeById({ recipeId: this.id }));
+    constructor() {
+        effect(() => {
+            const recipeId = this.id();
+            if (!recipeId) {
+                return;
+            }
+            this.store.dispatch(recipeActions.getRecipeById({ recipeId }));
+        });
     }
 
-    onModalClosed(confirmation: boolean) {
+    protected onModalClosed(confirmation: boolean) {
         if (confirmation) {
             this.modifyEntity('delete');
         }
         this.showModal = false;
     }
 
-    modifyEntity(action: RecipeUserInteractionType) {
+    protected modifyEntity(action: RecipeUserInteractionType) {
         if (!this.currRecipe?.id) return;
         switch (action) {
             case 'deleteDialog':

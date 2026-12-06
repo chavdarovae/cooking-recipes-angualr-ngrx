@@ -1,4 +1,4 @@
-@if (data$ | async; as data) {
+@if (store$ | async; as storeData) {
     <div class="container">
         <form
             #userEditForm="ngForm"
@@ -34,9 +34,9 @@
                 <button
                     type="submit"
                     class="accent"
-                    (click)="onSubmit(allowedAction)"
+                    (click)="onSubmit(currMode)"
                     [disabled]="userEditForm.invalid || !userEditForm.dirty">
-                    {{ allowedAction | titlecase }} User
+                    {{ currMode | titlecase }} User
                 </button>
             </div>
         </form>
@@ -47,9 +47,11 @@
     #hintRef
     let-field="field"
     let-fieldName="fieldName">
-    <div
-        *ngIf="field.invalid && !field.pristine"
-        class="form__hint">
-        <ng-container *ngIf="field?.errors?.['required']"> {{ fieldName }} is required field </ng-container>
-    </div>
+    @if (field.invalid && !field.pristine) {
+        <div class="form__hint">
+            @if (field?.errors?.['required']) {
+                {{ fieldName }} is required field
+            }
+        </div>
+    }
 </ng-template>

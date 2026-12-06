@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, Input, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
@@ -28,34 +28,41 @@ type UserUserInteractionType = 'update' | 'create';
         InputSelectComponent,
     ],
 })
-export class UserCreateComponent implements OnInit {
+export class UserCreateComponent {
     private store = inject(Store);
 
-    @Input() id!: string; // implicit input from routing
+    // implicit input from routing
+    readonly id = input<string>();
 
     // main entity
     currUser!: UserCreateItem | UserEditItem;
-    allowedAction!: UserUserInteractionType;
-    userRolesEnum = UserRolesEnum;
+    protected currMode!: UserUserInteractionType;
+    protected readonly userRolesEnum = UserRolesEnum;
 
-    data$ = combineLatest({
+    store$ = combineLatest({
         user: this.store.select(selectUser),
     }).pipe(
         tap((data: { user: IUser | null }) => {
             this.currUser = data?.user
                 ? new UserEditItem(data.user)
                 : new UserCreateItem();
-            this.allowedAction = (this.currUser as UserEditItem)?._id
+            this.currMode = (this.currUser as UserEditItem)?._id
                 ? 'update'
                 : 'create';
         }),
     );
 
-    ngOnInit(): void {
-        this.store.dispatch(userActions.getUserById({ userId: this.id }));
+    constructor() {
+        effect(() => {
+            const userId = this.id();
+            if (!userId) {
+                return;
+            }
+            this.store.dispatch(userActions.getUserById({ userId }));
+        });
     }
 
-    onSubmit(action: UserUserInteractionType) {
+    protected onSubmit(action: UserUserInteractionType) {
         const user = { ...this.currUser };
         switch (action) {
             case 'create':
