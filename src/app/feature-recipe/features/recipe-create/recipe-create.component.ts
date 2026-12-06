@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
@@ -12,7 +12,6 @@ import {
     selectIsLoading,
 } from '@app/feature-recipe/store/recipe-reducers';
 import { recipeActions } from '@app/feature-recipe/store/recipe-actions';
-import { IRecipeRes } from '@app/feature-recipe/utils/recipe.interface';
 
 type RecipeUserInteractionType = 'create' | 'update';
 
@@ -32,18 +31,18 @@ type RecipeUserInteractionType = 'create' | 'update';
 export class RecipeCreateComponent {
     private store = inject(Store);
 
-    // main entity
+    // state
     protected currRecipe!: RecipeCreateEditModel;
-    protected allowedAction!: RecipeUserInteractionType;
+    protected currMode = signal<RecipeUserInteractionType>('create');
+
+    // store state
     protected data$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         recipe: this.store.select(selectRecipe),
     }).pipe(
         tap((data) => {
             this.currRecipe = new RecipeCreateEditModel(data.recipe);
-            this.allowedAction = (this.currRecipe as IRecipeRes)?.id
-                ? 'update'
-                : 'create';
+            this.currMode.set(this.currRecipe?.id ? 'update' : 'create');
         }),
     );
 

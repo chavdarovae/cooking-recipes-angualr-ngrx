@@ -57,9 +57,9 @@
                 <button
                     type="submit"
                     class="accent"
-                    (click)="onSubmit(allowedAction)"
+                    (click)="onSubmit(currMode())"
                     [disabled]="createForm.invalid">
-                    {{ allowedAction | titlecase }} Recipe
+                    {{ currMode() | titlecase }} Recipe
                 </button>
             </div>
         </form>
