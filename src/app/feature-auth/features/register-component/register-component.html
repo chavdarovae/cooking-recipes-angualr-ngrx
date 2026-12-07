@@ -4,25 +4,25 @@
         #registerForm="ngForm"
         class="form w-500 p-50"
         (ngSubmit)="onSubmit()">
-        <clt-input-field
+        <rcp-input-field
             label="username"
             modelName="username"
             inpType="text"
             [isRequired]="true"
             [inpValue]="model.username"
             (onInpChanged)="model.username = $event">
-        </clt-input-field>
+        </rcp-input-field>
 
-        <clt-input-field
+        <rcp-input-field
             label="email"
             modelName="email"
             inpType="email"
             [isRequired]="true"
             [inpValue]="model.email"
             (onInpChanged)="model.email = $event">
-        </clt-input-field>
+        </rcp-input-field>
 
-        <clt-input-field
+        <rcp-input-field
             label="password"
             modelName="password"
             inpType="password"
@@ -31,9 +31,9 @@
             [maxLength]="10"
             [inpValue]="model.password"
             (onInpChanged)="model.password = $event">
-        </clt-input-field>
+        </rcp-input-field>
 
-        <clt-input-field
+        <rcp-input-field
             label="repeat password"
             modelName="rePassword"
             inpType="password"
@@ -42,7 +42,7 @@
             [maxLength]="10"
             [inpValue]="model.rePassword"
             (onInpChanged)="model.rePassword = $event">
-        </clt-input-field>
+        </rcp-input-field>
 
         <div class="form__row">
             <button

@@ -3,7 +3,7 @@
         <form
             #createForm="ngForm"
             class="form w80 pt-30 pb-30 pl-50 pr-50">
-            <clt-input-field
+            <rcp-input-field
                 label="Recipe Title"
                 modelName="recipeTitle"
                 inpType="text"
@@ -11,9 +11,9 @@
                 [isRequired]="true"
                 [inpValue]="currRecipe.title"
                 (onInpChanged)="currRecipe.title = $event">
-            </clt-input-field>
+            </rcp-input-field>
 
-            <clt-input-textarea
+            <rcp-input-textarea
                 label="Description"
                 modelName="description"
                 [minLength]="10"
@@ -21,9 +21,9 @@
                 [isRequired]="true"
                 [inpValue]="currRecipe.description"
                 (onInpChanged)="currRecipe.description = $event">
-            </clt-input-textarea>
+            </rcp-input-textarea>
 
-            <clt-input-textarea
+            <rcp-input-textarea
                 label="Ingredients"
                 modelName="ingredients"
                 [minLength]="10"
@@ -31,9 +31,9 @@
                 [isRequired]="true"
                 [inpValue]="currRecipe.ingredients"
                 (onInpChanged)="currRecipe.ingredients = $event">
-            </clt-input-textarea>
+            </rcp-input-textarea>
 
-            <clt-input-field
+            <rcp-input-field
                 label="Instructions"
                 modelName="instructions"
                 inpType="text"
@@ -41,9 +41,9 @@
                 [isRequired]="true"
                 [inpValue]="currRecipe.instructions"
                 (onInpChanged)="currRecipe.instructions = $event">
-            </clt-input-field>
+            </rcp-input-field>
 
-            <clt-input-field
+            <rcp-input-field
                 label="Image URL"
                 modelName="image"
                 inpType="text"
@@ -51,7 +51,7 @@
                 [isRequired]="true"
                 [inpValue]="currRecipe.image"
                 (onInpChanged)="currRecipe.image = $event">
-            </clt-input-field>
+            </rcp-input-field>
 
             <div>
                 <button

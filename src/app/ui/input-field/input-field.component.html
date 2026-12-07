@@ -2,7 +2,8 @@
     <label [for]="modelName()">{{ label() | titlecase }}</label>
 }
 <input
-    #inpFieldRef="ngModel"
+    #inpFieldRef
+    #inpFieldTemplateRef="ngModel"
     class="form__control"
     [ngModel]="inpValue()"
     [id]="modelName()"
@@ -12,27 +13,26 @@
     [pattern]="pattern()"
     [minlength]="minLength()"
     [maxlength]="maxLength()"
-    (ngModelChange)="onInpChanged.emit(inpFieldRef.value)"
-    (focusin)="onInpFocusedIn.emit(inpFieldRef.value)"
-    (focusout)="onInpFocusedOut.emit(inpFieldRef.value)"
+    (focusin)="onInpFocusedIn.emit(inpFieldTemplateRef.value)"
+    (focusout)="onInpFocusedOut.emit(inpFieldTemplateRef.value)"
     [required]="isRequired()"
     [disabled]="isDisabled()" />
 
-@if (inpFieldRef.invalid && !inpFieldRef.pristine) {
+@if (inpFieldTemplateRef.invalid && !inpFieldTemplateRef.pristine) {
     <div class="hint">
-        @if (inpFieldRef.errors?.['required']) {
+        @if (inpFieldTemplateRef.errors?.['required']) {
             ⚠️ {{ modelName() | titlecase }} is required
             <br />
         }
-        @if (inpFieldRef.errors?.['pattern']) {
+        @if (inpFieldTemplateRef.errors?.['pattern']) {
             ⚠️ Enter a valid {{ modelName() }}
             <br />
         }
-        @if (inpFieldRef.errors?.['minlength']) {
+        @if (inpFieldTemplateRef.errors?.['minlength']) {
             ⚠️ Enter minimum {{ minLength() }} characters
             <br />
         }
-        @if (inpFieldRef.errors?.['maxlength']) {
+        @if (inpFieldTemplateRef.errors?.['maxlength']) {
             ⚠️ Enter maximum {{ maxLength() }} characters
             <br />
         }

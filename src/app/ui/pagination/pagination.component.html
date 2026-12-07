@@ -2,12 +2,12 @@
     <div class="size row row--no-wrap row--centered gap-10">
         <span class="info">Items per page:</span>
 
-        <clt-input-select
+        <rcp-input-select
             class="w-60 m-0"
             modelName="pageSize"
             [selectList]="pagingSizeOptions"
             [inpValue]="paging()!.pageSize"
-            (onSelectChanged)="onPageSizeOptionsChanged($event)"></clt-input-select>
+            (onSelectChanged)="onPageSizeOptionsChanged($event)"></rcp-input-select>
     </div>
 
     <div class="page row row--no-wrap row--centered gap-10">

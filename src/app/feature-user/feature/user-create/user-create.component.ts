@@ -41,7 +41,6 @@ export class UserCreateComponent {
     }).pipe(
         tap((data: { user: IUserRes | null }) => {
             this.currUser = new UserCreateEditModel(data.user);
-
             this.currMode.set(this.currUser?.id ? 'update' : 'create');
         }),
     );

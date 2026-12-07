@@ -3,16 +3,19 @@ import {
     AfterViewInit,
     ChangeDetectionStrategy,
     Component,
+    DestroyRef,
     ElementRef,
+    inject,
     input,
     output,
     ViewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlContainer, FormsModule, NgForm } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, fromEvent, map, tap } from 'rxjs';
 
 @Component({
-    selector: 'clt-input-field',
+    selector: 'rcp-input-field',
     templateUrl: './input-field.component.html',
     styleUrl: './input-field.component.scss',
     standalone: true,
@@ -26,6 +29,9 @@ import { debounceTime, distinctUntilChanged, fromEvent, map, tap } from 'rxjs';
     ],
 })
 export class InputFieldComponent implements AfterViewInit {
+    // services
+    private readonly destroyRef = inject(DestroyRef);
+
     // inputs
     readonly inpValue = input.required<string | undefined>();
     readonly modelName = input.required<string>();
@@ -47,18 +53,18 @@ export class InputFieldComponent implements AfterViewInit {
     @ViewChild('inpFieldRef') inpFieldRef!: ElementRef;
 
     ngAfterViewInit(): void {
-        if (this.inpFieldRef?.nativeElement) {
-            fromEvent<any>(this.inpFieldRef?.nativeElement, 'keyup')
-                .pipe(
-                    map(
-                        (event: Event) =>
-                            (event.target as HTMLInputElement).value,
-                    ),
-                    debounceTime(this.isTypeAhead() ? 300 : 0),
-                    distinctUntilChanged(),
-                    tap((value) => this.onInpChanged.emit(value)),
-                )
-                .subscribe();
+        const el = this.inpFieldRef?.nativeElement;
+        if (!el) {
+            return;
         }
+        fromEvent<any>(this.inpFieldRef?.nativeElement, 'keyup')
+            .pipe(
+                map((event: Event) => (event.target as HTMLInputElement).value),
+                debounceTime(this.isTypeAhead() ? 300 : 0),
+                distinctUntilChanged(),
+                tap((value) => this.onInpChanged.emit(value)),
+                takeUntilDestroyed(this.destroyRef),
+            )
+            .subscribe();
     }
 }

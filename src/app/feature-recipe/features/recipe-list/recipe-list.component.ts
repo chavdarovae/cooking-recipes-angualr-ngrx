@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, computed, effect, inject, OnInit } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { recipeActions } from '@app/feature-recipe/store/recipe-actions';
 import {
@@ -69,9 +69,7 @@ export class RecipeListComponent {
 
     protected onSearchStringChange(searchStr: string) {
         this.router.navigate([], {
-            queryParams: searchStr
-                ? { search: searchStr, page: 1 }
-                : { page: 0 },
+            queryParams: { search: searchStr, page: 1 },
             queryParamsHandling: 'merge', // keeps existing params
         });
     }
