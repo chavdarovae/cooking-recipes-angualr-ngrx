@@ -1,16 +1,16 @@
-@if(data$ | async; as data) {
+@if(store$ | async; as storeData) {
 <div class="container container--centerd-vert">
     <form
         #loginForm="ngForm"
         class="form w-500 p-50"
-        (ngSubmit)="onSubmit()">
+        (ngSubmit)="onLogin()">
         <rcp-input-field
             label="email"
             modelName="email"
             inpType="email"
             [isRequired]="true"
-            [inpValue]="model.email"
-            (onInpChanged)="model.email = $event">
+            [inpValue]="credentials.email"
+            (onInpChanged)="credentials.email = $event">
         </rcp-input-field>
 
         <rcp-input-field
@@ -20,15 +20,15 @@
             [minLength]="4"
             [maxLength]="10"
             [isRequired]="true"
-            [inpValue]="model.password"
-            (onInpChanged)="model.password = $event">
+            [inpValue]="credentials.password"
+            (onInpChanged)="credentials.password = $event">
         </rcp-input-field>
 
         <div class="form__row">
             <button
                 type="submit"
                 class="accent mb-20"
-                [disabled]="loginForm.invalid">
+                [disabled]="loginForm.invalid || storeData.isSubmitting">
                 Login
             </button>
             <div class="text-centered">Not registered yet? Register<a routerLink="/users/register"> here!</a></div>

@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, input, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    effect,
+    inject,
+    input,
+    signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
@@ -14,9 +21,10 @@ type UserUserInteractionType = 'update' | 'create';
 
 @Component({
     selector: 'app-user-create',
-    standalone: true,
     templateUrl: './user-create.component.html',
     styleUrl: './user-create.component.scss',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,

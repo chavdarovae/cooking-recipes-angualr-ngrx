@@ -21,6 +21,8 @@ import {
 
 @Component({
     selector: 'rcp-input-textarea',
+    styleUrl: './input-textarea.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [FormsModule, TitleCasePipe],
     viewProviders: [
@@ -30,8 +32,6 @@ import {
         },
     ],
     templateUrl: './input-textarea.component.html',
-    styleUrl: './input-textarea.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputTextareaComponent implements AfterViewInit {
     @Input() inpValue!: string | undefined;

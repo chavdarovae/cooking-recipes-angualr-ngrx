@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
@@ -17,9 +22,10 @@ type RecipeUserInteractionType = 'create' | 'update';
 
 @Component({
     selector: 'app-recipe-create',
-    standalone: true,
     templateUrl: './recipe-create.component.html',
     styleUrl: './recipe-create.component.scss',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,

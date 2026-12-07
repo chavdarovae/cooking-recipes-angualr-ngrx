@@ -4,12 +4,12 @@ import { IRecipeRes } from '@app/feature-recipe/utils/recipe.interface';
 
 @Component({
     selector: 'rcp-card',
-    standalone: true,
-    imports: [RouterLink],
     templateUrl: './card.component.html',
     styleUrl: './card.component.scss',
+    standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink],
 })
 export class CardComponent {
-    recipe = input<IRecipeRes>();
+    readonly recipe = input<IRecipeRes>();
 }

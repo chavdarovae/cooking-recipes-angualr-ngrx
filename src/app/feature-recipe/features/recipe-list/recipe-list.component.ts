@@ -1,5 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, computed, effect, inject } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    effect,
+    inject,
+} from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { recipeActions } from '@app/feature-recipe/store/recipe-actions';
 import {
@@ -19,9 +25,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
     selector: 'app-recipe-list',
-    standalone: true,
     templateUrl: './recipe-list.component.html',
     styleUrl: './recipe-list.component.scss',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         AsyncPipe,
         CardComponent,

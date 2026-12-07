@@ -1,45 +1,33 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import {
-    authActions,
-    selectCurrentUser,
-    selectIsSubmitting,
-    selectValidatonErrors,
-} from '@app/data-access';
+import { authActions, selectIsSubmitting } from '@app/data-access';
 import { InputFieldComponent } from '@app/ui';
 import { ILoginUser } from '@app/utils';
 import { Store } from '@ngrx/store';
-import { combineLatest, tap } from 'rxjs';
+import { combineLatest } from 'rxjs';
 
 @Component({
     selector: 'rcp-login',
-    imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
     templateUrl: './login-component.html',
     styleUrl: './login-component.scss',
+    imports: [CommonModule, FormsModule, RouterModule, InputFieldComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginComponent {
     private store = inject(Store);
 
-    protected readonly model: ILoginUser = {
+    protected readonly store$ = combineLatest({
+        isSubmitting: this.store.select(selectIsSubmitting),
+    });
+
+    protected readonly credentials: ILoginUser = {
         email: '',
         password: '',
     };
 
-    protected readonly data$ = combineLatest({
-        isSubmitting: this.store.select(selectIsSubmitting),
-        backendErrors: this.store.select(selectValidatonErrors),
-        currUser: this.store.select(selectCurrentUser).pipe(),
-    }).pipe(
-        tap((data) => {
-            if (data.currUser) {
-                console.log(data.currUser);
-            }
-        }),
-    );
-
-    onSubmit() {
-        this.store.dispatch(authActions.login({ request: this.model }));
+    protected onLogin() {
+        this.store.dispatch(authActions.login({ request: this.credentials }));
     }
 }

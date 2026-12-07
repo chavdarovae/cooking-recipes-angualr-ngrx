@@ -10,7 +10,10 @@ import { EnumToListPipe } from '@app/utils';
 
 @Component({
     selector: 'rcp-input-select',
+    templateUrl: './input-select.component.html',
+    styleUrl: './input-select.component.scss',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [FormsModule, TitleCasePipe, EnumToListPipe],
     viewProviders: [
         {
@@ -18,9 +21,6 @@ import { EnumToListPipe } from '@app/utils';
             useExisting: NgForm,
         },
     ],
-    templateUrl: './input-select.component.html',
-    styleUrl: './input-select.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputSelectComponent<T> {
     // inputs
