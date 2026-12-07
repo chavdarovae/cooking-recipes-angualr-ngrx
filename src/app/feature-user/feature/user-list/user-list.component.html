@@ -1,4 +1,7 @@
-@if (data$ | async; as data) {
+@if (store$ | async; as storeData) {
+    @let userList = storeData?.userListRes?.data;
+    @let metaData = storeData?.userListRes?.metaData;
+
     <div class="container">
         <form class="form form--filter">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -8,49 +11,49 @@
                 inpType="text"
                 placeholder="Username or Email"
                 [isTypeAhead]="true"
-                [inpValue]="query.search ?? ''"
-                (onInpChanged)="query.search = $event; onSearchQueryChange()">
+                [inpValue]="query().search ?? ''"
+                (onInpChanged)="onSearchStrChang($event)">
             </clt-input-field>
 
             <clt-input-select
                 modelName="role"
                 placeholder="All roles"
                 [selectListEnum]="userRolesEnum"
-                [inpValue]="query.role"
+                [inpValue]="query().role"
                 [selectEcceptions]="[userRolesEnum.GUEST]"
-                (onSelectChanged)="query.role = $event; onSearchQueryChange()">
+                (onSelectChanged)="onRoleChange($event)">
             </clt-input-select>
         </form>
 
         <div class="card-container">
-            <div
-                class="card-container__button accent"
-                [routerLink]="['/users/create']"
-                routerLinkActive="router-link-active">
+            <span
+                class="card-container__add btn accent"
+                title="Add new recipe"
+                [routerLink]="['/users/create']">
                 +
-            </div>
-            @for (account of data.userList; track account._id) {
+            </span>
+            @for (user of userList; track user.id) {
                 <article class="account jumpy-card row row--no-wrap gap-20">
                     <i class="fa-solid fa-user"></i>
 
                     <div class="account__body col col--no-wrap gap-10">
-                        <span>Username:</span> <span class="text-accent">{{ account.username }}</span> <span>Email:</span>
+                        <span>Username:</span> <span class="text-accent">{{ user.username }}</span> <span>Email:</span>
                         <a
                             class="text-accent"
-                            [href]="'mailto:' + account.email">
-                            {{ account.email }}
+                            [href]="'mailto:' + user.email">
+                            {{ user.email }}
                         </a>
-                        <span>Role:</span> <span class="text-accent">{{ account.role }}</span>
+                        <span>Role:</span> <span class="text-accent">{{ user.role }}</span>
                         <div class="row row--no-wrap span-2 gap-10">
                             <button
                                 class="danger span-2 w100 mt-10"
-                                (click)="showDeleteUserDialog(account)">
+                                (click)="showDeleteUserDialog(user)">
                                 Delete
                             </button>
 
                             <button
                                 class="accent span-2 w100 mt-10"
-                                [routerLink]="['/users', account?._id, 'edit']"
+                                [routerLink]="['/users', user?.id, 'edit']"
                                 routerLinkActive="router-link-active">
                                 Edit
                             </button>
@@ -61,6 +64,9 @@
                 <h5 class="row row--centered row--middle">No results found!</h5>
             }
         </div>
+        <clt-pagination
+            [paging]="metaData"
+            (onPagingChange)="onPagingChange($event)"></clt-pagination>
     </div>
 }
 

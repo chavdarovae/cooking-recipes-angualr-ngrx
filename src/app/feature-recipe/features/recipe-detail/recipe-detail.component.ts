@@ -23,9 +23,9 @@ type RecipeUserInteractionType = 'deleteDialog' | 'delete' | 'recommend';
 
 @Component({
     selector: 'app-recipe-detail',
-    standalone: true,
     templateUrl: './recipe-detail.component.html',
     styleUrl: './recipe-detail.component.scss',
+    standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterLink, ModalComponent, AsyncPipe],
 })
@@ -46,7 +46,7 @@ export class RecipeDetailComponent {
         tap((data) => {
             this.currRecipe = data.recipe;
             this.isRecommendedByCurrUser = !!data.recipe?.recommendList?.some(
-                (id) => id === data.currUser?._id,
+                (id) => id === data.currUser?.id,
             );
         }),
     );

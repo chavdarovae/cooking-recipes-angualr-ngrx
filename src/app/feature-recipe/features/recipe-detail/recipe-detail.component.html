@@ -30,7 +30,7 @@
                     <hr />
 
                     <div class="row row--no-wrap row--space-btw w100 mt-20">
-                        @if (storeData?.currUser?._id === selectedRecipe?.owner) {
+                        @if (storeData?.currUser?.id === selectedRecipe?.owner) {
                             <button
                                 class="danger"
                                 (click)="modifyEntity('deleteDialog')">

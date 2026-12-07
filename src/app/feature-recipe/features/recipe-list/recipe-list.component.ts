@@ -37,6 +37,7 @@ export class RecipeListComponent {
     private router = inject(Router);
     private route = inject(ActivatedRoute);
 
+    // store state
     protected data$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         recipeListRes: this.store.select(selectRecipeListRes),

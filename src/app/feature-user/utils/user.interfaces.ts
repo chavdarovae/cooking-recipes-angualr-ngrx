@@ -1,10 +1,16 @@
-import { IBackendErrors, IUser, UserRolesEnum } from '@app/utils';
+import {
+    IBackendErrors,
+    IGenericListRes,
+    IUserRes,
+    UserRolesEnum,
+} from '@app/utils';
 
 export interface IUserState {
     isLoading: boolean;
     validatonErrors: IBackendErrors | null;
-    userList: IUser[] | null;
-    user: IUser | null;
+    userList: IUserRes[] | null;
+    userListRes: IGenericListRes<IUserRes> | null;
+    user: IUserRes | null;
 }
 
 export interface IUserQuery {

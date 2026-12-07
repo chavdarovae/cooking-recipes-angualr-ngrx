@@ -1,19 +1,25 @@
-import { IBackendErrors, ICreateUser, ILoginUser, IUser } from '@app/utils';
+import {
+    IBackendErrors,
+    ICreateUser,
+    ILoginUser,
+    IRegisterUser,
+    IUserRes,
+} from '@app/utils';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
 
 export const authActions = createActionGroup({
     source: 'authActions',
     events: {
-        register: props<{ request: ICreateUser }>(),
-        registerSuccess: props<{ request: IUser }>(),
+        register: props<{ request: IRegisterUser }>(),
+        registerSuccess: props<{ request: IUserRes }>(),
         registerFailure: props<{ errors: IBackendErrors }>(),
 
         login: props<{ request: ILoginUser }>(),
-        loginSuccess: props<{ request: IUser }>(),
+        loginSuccess: props<{ request: IUserRes }>(),
         loginFailure: props<{ errors: IBackendErrors }>(),
 
         getOwnAccount: emptyProps(),
-        getOwnAccountSuccess: props<{ request: IUser }>(),
+        getOwnAccountSuccess: props<{ request: IUserRes }>(),
         getOwnAccountFailure: props<{ errors: IBackendErrors }>(),
 
         logout: emptyProps(),

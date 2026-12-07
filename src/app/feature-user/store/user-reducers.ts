@@ -7,6 +7,7 @@ import { routerNavigatedAction } from '@ngrx/router-store';
 const initialState: IUserState = {
     isLoading: false,
     userList: null,
+    userListRes: null,
     user: null,
     validatonErrors: null,
 };
@@ -23,7 +24,7 @@ const userFeature = createFeature({
         on(userActions.getAllUsersSuccess, (state, action) => ({
             ...state,
             isLoading: false,
-            userList: action.userList,
+            userListRes: action.userListRes,
         })),
         on(userActions.getAllUsersFailure, (state, action) => ({
             ...state,
@@ -111,6 +112,7 @@ export const {
     reducer: userReducer,
     selectIsLoading,
     selectUserList,
+    selectUserListRes,
     selectUser,
     selectValidatonErrors,
 } = userFeature;

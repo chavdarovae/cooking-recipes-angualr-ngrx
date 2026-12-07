@@ -5,10 +5,10 @@ import { environment } from '@env/environment';
 import { Observable } from 'rxjs';
 import {
     ICreateRecipe,
-    IRecipeQuery,
     IRecipeRes,
     IUpdateRecipe,
 } from '../utils/recipe.interface';
+import { RecipeQuery } from '../utils/recipe.models';
 
 @Injectable({
     providedIn: 'root',
@@ -21,11 +21,9 @@ export class RecipeService {
     private http = inject(HttpClient);
     private utilService = inject(UtilService);
 
-    getAllRecipes(
-        query: IRecipeQuery,
-    ): Observable<IGenericListRes<IRecipeRes>> {
+    getAllRecipes(query: RecipeQuery): Observable<IGenericListRes<IRecipeRes>> {
         const params =
-            this.utilService.transformQueryIntoParams<IRecipeQuery>(query);
+            this.utilService.transformQueryIntoParams<RecipeQuery>(query);
         return this.http.get<IGenericListRes<IRecipeRes>>(this.RECIPE_API_URL, {
             params,
         });

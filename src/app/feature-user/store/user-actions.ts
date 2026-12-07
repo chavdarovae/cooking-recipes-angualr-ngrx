@@ -1,25 +1,32 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { IBackendErrors, IUser } from '@app/utils';
+import {
+    IBackendErrors,
+    ICreateUser,
+    IGenericListRes,
+    IUpdateUser,
+    IUserRes,
+} from '@app/utils';
 import { IUserQuery } from '../utils/user.interfaces';
-import { UserCreateItem, UserEditItem } from '../utils/user.models';
 
 export const userActions = createActionGroup({
     source: 'userActions',
     events: {
         getAllUsers: props<{ query: IUserQuery }>(),
-        getAllUsersSuccess: props<{ userList: IUser[] }>(),
+        getAllUsersSuccess: props<{
+            userListRes: IGenericListRes<IUserRes>;
+        }>(),
         getAllUsersFailure: props<{ errors: IBackendErrors }>(),
 
         getUserById: props<{ userId: string }>(),
-        getUserByIdSuccess: props<{ user: IUser }>(),
+        getUserByIdSuccess: props<{ user: IUserRes }>(),
         getUserByIdFailure: props<{ errors: IBackendErrors }>(),
 
-        updateUserById: props<{ user: UserEditItem }>(),
-        updateUserByIdSuccess: props<{ user: IUser }>(),
+        updateUserById: props<{ user: IUpdateUser }>(),
+        updateUserByIdSuccess: props<{ user: IUserRes }>(),
         updateUserByIdFailure: props<{ errors: IBackendErrors }>(),
 
-        createUser: props<{ user: UserCreateItem }>(),
-        createUserSuccess: props<{ user: IUser }>(),
+        createUser: props<{ user: ICreateUser }>(),
+        createUserSuccess: props<{ user: IUserRes }>(),
         createUserFailure: props<{ errors: IBackendErrors }>(),
 
         deleteUser: props<{ userId: string }>(),

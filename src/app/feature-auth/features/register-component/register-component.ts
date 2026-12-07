@@ -9,7 +9,7 @@ import {
     selectValidatonErrors,
 } from '@app/data-access';
 import { InputFieldComponent } from '@app/ui';
-import { ICreateUser } from '@app/utils';
+import { ICreateUser, IRegisterUser } from '@app/utils';
 import { Store } from '@ngrx/store';
 import { combineLatest } from 'rxjs';
 
@@ -39,7 +39,7 @@ export class RegisterComponent {
             return;
         }
 
-        const request: ICreateUser = {
+        const request: IRegisterUser = {
             username: this.model.username,
             email: this.model.email,
             password: this.model.password,

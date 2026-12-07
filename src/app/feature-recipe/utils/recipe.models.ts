@@ -1,10 +1,5 @@
 import { MetaDataReqModel } from '@app/utils/models/generic.models';
-import {
-    ICreateRecipe,
-    IRecipeQuery,
-    IRecipeRes,
-    IUpdateRecipe,
-} from './recipe.interface';
+import { ICreateRecipe, IRecipeRes, IUpdateRecipe } from './recipe.interface';
 
 export class RecipeCreateEditModel {
     id?: string;

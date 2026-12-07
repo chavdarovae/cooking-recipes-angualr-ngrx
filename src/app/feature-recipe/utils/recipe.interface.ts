@@ -21,8 +21,3 @@ export interface IRecipeRes {
 
 export type ICreateRecipe = Omit<IRecipeRes, 'id' | 'owner'>;
 export type IUpdateRecipe = Omit<IRecipeRes, 'owner'>;
-
-export interface IRecipeQuery {
-    search?: string;
-    owner?: string;
-}

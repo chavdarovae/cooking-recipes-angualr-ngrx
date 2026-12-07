@@ -4,7 +4,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { userActions } from './user-actions';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-import { IUser } from '@app/utils';
+import { IGenericListRes, IUserRes } from '@app/utils';
 import { Router } from '@angular/router';
 import { AlertService } from '@app/data-access';
 
@@ -14,8 +14,10 @@ export const getAllUsersEffect = createEffect(
             ofType(userActions.getAllUsers),
             switchMap(({ query }) => {
                 return userService.getAllUsers(query).pipe(
-                    map((userList: IUser[]) => {
-                        return userActions.getAllUsersSuccess({ userList });
+                    map((res: IGenericListRes<IUserRes>) => {
+                        return userActions.getAllUsersSuccess({
+                            userListRes: res,
+                        });
                     }),
                     catchError((err: HttpErrorResponse) => {
                         return of(
@@ -37,7 +39,7 @@ export const getUserByIdEffect = createEffect(
             ofType(userActions.getUserById),
             switchMap(({ userId }) => {
                 return userService.getUserById(userId).pipe(
-                    map((user: IUser) => {
+                    map((user: IUserRes) => {
                         return userActions.getUserByIdSuccess({ user });
                     }),
                     catchError((err: HttpErrorResponse) => {
@@ -60,7 +62,7 @@ export const createUserEffect = createEffect(
             ofType(userActions.createUser),
             switchMap(({ user }) => {
                 return userService.create(user).pipe(
-                    map((user: IUser) => {
+                    map((user: IUserRes) => {
                         return userActions.createUserSuccess({ user });
                     }),
                     catchError((err: HttpErrorResponse) => {
@@ -100,7 +102,7 @@ export const deleteUserEffect = createEffect(
             ofType(userActions.deleteUser),
             switchMap(({ userId }) => {
                 return userService.delete(userId).pipe(
-                    map((user: IUser) => {
+                    map((user: IUserRes) => {
                         return userActions.deleteUserSuccess();
                     }),
                     catchError((err: HttpErrorResponse) => {
@@ -135,7 +137,7 @@ export const updateUserByIdEffect = createEffect(
             ofType(userActions.updateUserById),
             switchMap(({ user }) => {
                 return userService.updatetUserById(user).pipe(
-                    map((user: IUser) => {
+                    map((user: IUserRes) => {
                         return userActions.updateUserByIdSuccess({ user });
                     }),
                     catchError((err: HttpErrorResponse) => {

@@ -34,9 +34,9 @@
                 <button
                     type="submit"
                     class="accent"
-                    (click)="onSubmit(currMode)"
+                    (click)="onSubmit(currMode())"
                     [disabled]="userEditForm.invalid || !userEditForm.dirty">
-                    {{ currMode | titlecase }} User
+                    {{ currMode() | titlecase }} User
                 </button>
             </div>
         </form>

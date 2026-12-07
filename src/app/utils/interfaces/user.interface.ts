@@ -1,19 +1,15 @@
 import { UserRolesEnum } from '../enums/user.enums';
 
-export interface ICreateUser {
+export interface IUserRes {
+    id: string;
     username: string;
     email: string;
-    password: string;
-}
-
-export interface IUserWithPassword extends ICreateUser {
-    _id: string;
     role: UserRolesEnum;
 }
 
-export type IUser = Omit<IUserWithPassword, 'password'>;
-
-export interface ILoginUser {
-    email: string;
-    password: string;
-}
+export type IUpdateUser = IUserRes;
+export type ICreateUser = Omit<IUserRes, 'id'> & { password: string };
+export type ILoginUser = Required<Pick<ICreateUser, 'email' | 'password'>>;
+export type IRegisterUser = Required<
+    Pick<ICreateUser, 'email' | 'password' | 'username'>
+>;

@@ -1,4 +1,3 @@
-import { AuthService } from '../../../data-access/services/auth.service';
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -23,12 +22,12 @@ import { combineLatest, tap } from 'rxjs';
 export class LoginComponent {
     private store = inject(Store);
 
-    model: ILoginUser = {
+    protected readonly model: ILoginUser = {
         email: '',
         password: '',
     };
 
-    data$ = combineLatest({
+    protected readonly data$ = combineLatest({
         isSubmitting: this.store.select(selectIsSubmitting),
         backendErrors: this.store.select(selectValidatonErrors),
         currUser: this.store.select(selectCurrentUser).pipe(),
@@ -41,14 +40,6 @@ export class LoginComponent {
     );
 
     onSubmit() {
-        if (!this.model.email || !this.model.password) {
-            return;
-        }
-
-        const request: ILoginUser = {
-            email: this.model.email,
-            password: this.model.password,
-        };
-        this.store.dispatch(authActions.login({ request }));
+        this.store.dispatch(authActions.login({ request: this.model }));
     }
 }

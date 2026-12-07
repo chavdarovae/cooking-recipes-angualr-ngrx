@@ -1,17 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, input, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { InputFieldComponent, InputSelectComponent } from '@app/ui';
-import { IUser, UserRolesEnum } from '@app/utils';
-import {
-    UserCreateItem,
-    UserEditItem,
-} from '@app/feature-user/utils/user.models';
+import { IUserRes, UserRolesEnum } from '@app/utils';
 import { combineLatest, tap } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { selectUser } from '@app/feature-user/store/user-reducers';
 import { userActions } from '@app/feature-user/store/user-actions';
+import { UserCreateEditModel } from '@app/feature-user/utils/user.models';
 
 type UserUserInteractionType = 'update' | 'create';
 
@@ -35,20 +32,17 @@ export class UserCreateComponent {
     readonly id = input<string>();
 
     // main entity
-    currUser!: UserCreateItem | UserEditItem;
-    protected currMode!: UserUserInteractionType;
+    protected currUser!: UserCreateEditModel;
+    protected currMode = signal<UserUserInteractionType>('create');
     protected readonly userRolesEnum = UserRolesEnum;
 
-    store$ = combineLatest({
+    protected store$ = combineLatest({
         user: this.store.select(selectUser),
     }).pipe(
-        tap((data: { user: IUser | null }) => {
-            this.currUser = data?.user
-                ? new UserEditItem(data.user)
-                : new UserCreateItem();
-            this.currMode = (this.currUser as UserEditItem)?._id
-                ? 'update'
-                : 'create';
+        tap((data: { user: IUserRes | null }) => {
+            this.currUser = new UserCreateEditModel(data.user);
+
+            this.currMode.set(this.currUser?.id ? 'update' : 'create');
         }),
     );
 
@@ -63,16 +57,19 @@ export class UserCreateComponent {
     }
 
     protected onSubmit(action: UserUserInteractionType) {
-        const user = { ...this.currUser };
         switch (action) {
             case 'create':
                 this.store.dispatch(
-                    userActions.createUser({ user: user as UserCreateItem }),
+                    userActions.createUser({
+                        user: this.currUser.toCreateDTO(),
+                    }),
                 );
                 break;
             case 'update':
                 this.store.dispatch(
-                    userActions.updateUserById({ user: user as UserEditItem }),
+                    userActions.updateUserById({
+                        user: this.currUser.toUpdateDTO(),
+                    }),
                 );
                 break;
         }

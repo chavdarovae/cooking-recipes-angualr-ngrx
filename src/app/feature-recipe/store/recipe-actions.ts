@@ -2,15 +2,15 @@ import { createActionGroup, emptyProps, props } from '@ngrx/store';
 import {
     ICreateRecipe,
     IRecipeRes,
-    IRecipeQuery,
     IUpdateRecipe,
 } from '../utils/recipe.interface';
 import { IBackendErrors, IGenericListRes } from '@app/utils';
+import { RecipeQuery } from '../utils/recipe.models';
 
 export const recipeActions = createActionGroup({
     source: 'recipeActions',
     events: {
-        getAllRecipes: props<{ query: IRecipeQuery }>(),
+        getAllRecipes: props<{ query: RecipeQuery }>(),
         getAllRecipesSuccess: props<{
             recipeListRes: IGenericListRes<IRecipeRes>;
         }>(),
