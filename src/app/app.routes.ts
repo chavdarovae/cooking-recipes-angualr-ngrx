@@ -1,17 +1,24 @@
 import { Routes } from '@angular/router';
-import {
-    userFeatureKey,
-    userReducer,
-} from './feature-user/store/user-reducers';
+
 import { provideState } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
-import * as userEffects from './feature-user/store/user-effects';
+import { AboutComponent } from '@feature-about';
+import { userFeatureKey, userReducer, userEffects } from '@feature-user';
+import {
+    recipeEffects,
+    recipeFeatureKey,
+    recipeReducer,
+} from '@feature-recipe';
 
 export const APP_ROUTES: Routes = [
     {
         path: '',
-        redirectTo: '/recipes',
+        redirectTo: '/about',
         pathMatch: 'full',
+    },
+    {
+        path: 'about',
+        component: AboutComponent,
     },
     {
         path: '',
@@ -29,6 +36,10 @@ export const APP_ROUTES: Routes = [
         path: 'recipes',
         loadChildren: () =>
             import('@feature-recipe').then((m) => m.RECIPE_ROUTES),
+        providers: [
+            provideState(recipeFeatureKey, recipeReducer),
+            provideEffects(recipeEffects),
+        ],
     },
     {
         path: '404',

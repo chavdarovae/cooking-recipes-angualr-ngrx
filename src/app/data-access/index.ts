@@ -15,6 +15,7 @@ export * from './services/alert.service';
 export * from './services/auth.service';
 export * from './services/loader-service';
 
+// store
 export * from './store/auth-actions';
 export * from './store/auth-reducers';
-export * from './store/auth-effects';
+export * as authEffects from './store/auth-effects';

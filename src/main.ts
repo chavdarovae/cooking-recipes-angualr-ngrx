@@ -1,15 +1,16 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app';
 import {
-    importProvidersFrom,
     provideBrowserGlobalErrorListeners,
     provideZoneChangeDetection,
     isDevMode,
 } from '@angular/core';
 import {
     provideRouter,
-    RouterModule,
     withComponentInputBinding,
+    withHashLocation,
+    withInMemoryScrolling,
+    withRouterConfig,
 } from '@angular/router';
 import { APP_ROUTES } from '@app/app.routes';
 import { provideState, provideStore } from '@ngrx/store';
@@ -20,6 +21,7 @@ import {
 } from '@angular/common/http';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import {
+    authEffects,
     authFeatureKey,
     authInterceptor,
     authReducer,
@@ -27,10 +29,7 @@ import {
     loaderInterceptor,
 } from '@app/data-access';
 import { provideEffects } from '@ngrx/effects';
-import * as authEffects from './app/data-access/store/auth-effects';
-import * as recipeEffects from './app/feature-recipe/store/recipe-effects';
 import { provideRouterStore, routerReducer } from '@ngrx/router-store';
-import { recipeFeatureKey, recipeReducer } from '@feature-recipe';
 
 bootstrapApplication(App, {
     providers: [
@@ -42,23 +41,25 @@ bootstrapApplication(App, {
                 errorCatchingInterceptor,
                 loaderInterceptor,
             ]),
+            withInterceptorsFromDi(),
         ),
-        provideHttpClient(withInterceptorsFromDi()),
-        importProvidersFrom(
-            RouterModule.forRoot(APP_ROUTES, {
-                useHash: true,
+        provideRouter(
+            APP_ROUTES,
+            withComponentInputBinding(),
+            withHashLocation(), // replaces useHash: true
+            withInMemoryScrolling({
                 anchorScrolling: 'enabled',
                 scrollPositionRestoration: 'enabled',
+            }),
+            withRouterConfig({
                 onSameUrlNavigation: 'reload',
             }),
         ),
-        provideRouter(APP_ROUTES, withComponentInputBinding()),
         provideStore({
             router: routerReducer,
         }),
         provideRouterStore(),
         provideState(authFeatureKey, authReducer),
-        provideState(recipeFeatureKey, recipeReducer),
         provideStoreDevtools({
             maxAge: 25,
             logOnly: !isDevMode(),
@@ -66,6 +67,6 @@ bootstrapApplication(App, {
             trace: false,
             traceLimit: 75,
         }),
-        provideEffects(authEffects, recipeEffects),
+        provideEffects(authEffects),
     ],
 }).catch((err) => console.error(err));
