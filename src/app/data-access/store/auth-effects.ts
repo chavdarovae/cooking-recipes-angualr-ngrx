@@ -3,7 +3,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { inject } from '@angular/core';
 import { IUserRes, PersistantService } from '@app/utils';
 import { authActions } from './auth-actions';
-import { catchError, map, of, switchMap, tap } from 'rxjs';
+import { catchError, concatMap, map, of, switchMap, tap } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 
@@ -111,23 +111,39 @@ export const getOwnAccountEffect = createEffect(
             ofType(authActions.getOwnAccount),
             switchMap(() => {
                 return authService.getOwnAccount().pipe(
-                    map((currUser: IUserRes) => {
-                        // side effects
+                    tap((currUser: IUserRes) => {
                         persistantService.setToLocalStorage(
                             authService.currUserSotrageKey,
                             currUser,
                         );
-
-                        return authActions.getOwnAccountSuccess({
-                            request: currUser,
-                        });
                     }),
+                    concatMap((currUser: IUserRes) =>
+                        of(
+                            authActions.isBackendResponsive({
+                                isResponsive: true,
+                            }),
+                            authActions.getOwnAccountSuccess({
+                                request: currUser,
+                            }),
+                        ),
+                    ),
                     catchError((err: HttpErrorResponse) => {
-                        return of(
+                        const actions = [];
+
+                        if (err.status === 401) {
+                            actions.push(
+                                authActions.isBackendResponsive({
+                                    isResponsive: true,
+                                }),
+                            );
+                        }
+
+                        actions.push(
                             authActions.getOwnAccountFailure({
                                 errors: err?.error?.errors,
                             }),
                         );
+                        return of(...actions);
                     }),
                 );
             }),

@@ -5,4 +5,5 @@ export interface IAuthStateInterface {
     currentUser: IUserRes | null | undefined;
     isLoading: boolean;
     validatonErrors: IBackendErrors | null;
+    isBackendResponsive: boolean;
 }

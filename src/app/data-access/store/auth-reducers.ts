@@ -8,6 +8,7 @@ const initalState: IAuthStateInterface = {
     isLoading: false,
     currentUser: undefined,
     validatonErrors: null,
+    isBackendResponsive: false,
 };
 
 export const authFeature = createFeature({
@@ -82,6 +83,16 @@ export const authFeature = createFeature({
             validatonErrors: action.errors,
         })),
 
+        // backend activity
+        on(authActions.isBackendResponsive, (state, action) => {
+            console.log(action);
+
+            return {
+                ...state,
+                isBackendResponsive: action.isResponsive,
+            };
+        }),
+
         // router navigation
         on(routerNavigationAction, (state) => ({
             ...state,
@@ -97,4 +108,5 @@ export const {
     selectIsLoading,
     selectCurrentUser,
     selectValidatonErrors,
+    selectIsBackendResponsive,
 } = authFeature;

@@ -1,6 +1,5 @@
 import {
     IBackendErrors,
-    ICreateUser,
     ILoginUser,
     IRegisterUser,
     IUserRes,
@@ -25,5 +24,7 @@ export const authActions = createActionGroup({
         logout: emptyProps(),
         logoutSuccess: emptyProps(),
         logoutFailure: props<{ errors: IBackendErrors }>(),
+
+        isBackendResponsive: props<{ isResponsive: boolean }>(),
     },
 });
