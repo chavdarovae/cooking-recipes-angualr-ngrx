@@ -14,7 +14,7 @@ import { RecipeQuery } from '../utils/recipe.models';
     providedIn: 'root',
 })
 export class RecipeService {
-    //auxiliary variables
+    // constant
     private readonly RECIPE_API_URL = environment.backendUrl + '/api/recipes';
 
     // services

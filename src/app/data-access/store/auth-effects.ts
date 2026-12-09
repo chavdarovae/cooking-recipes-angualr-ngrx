@@ -20,7 +20,7 @@ export const registerEffect = createEffect(
                     map((currUser: IUserRes) => {
                         // side effects
                         persistantService.setToLocalStorage(
-                            authService.currUserSotrageKey,
+                            authService.CURR_USER_STPRAGE_KEY,
                             currUser,
                         );
 
@@ -67,7 +67,7 @@ export const loginEffect = createEffect(
                     map((currUser: IUserRes) => {
                         // side effects
                         persistantService.setToLocalStorage(
-                            authService.currUserSotrageKey,
+                            authService.CURR_USER_STPRAGE_KEY,
                             currUser,
                         );
 
@@ -113,7 +113,7 @@ export const getOwnAccountEffect = createEffect(
                 return authService.getOwnAccount().pipe(
                     tap((currUser: IUserRes) => {
                         persistantService.setToLocalStorage(
-                            authService.currUserSotrageKey,
+                            authService.CURR_USER_STPRAGE_KEY,
                             currUser,
                         );
                     }),
@@ -177,7 +177,7 @@ export const logoutEffect = createEffect(
                     map(() => {
                         // side effects
                         persistantService.setToLocalStorage(
-                            authService.currUserSotrageKey,
+                            authService.CURR_USER_STPRAGE_KEY,
                             null,
                         );
 
@@ -221,7 +221,7 @@ export const updateOwnaccountEffect = createEffect(
                 return authService.updateOwnAccount(user).pipe(
                     map((currUser: IUserRes) => {
                         persistantService.setToLocalStorage(
-                            authService.currUserSotrageKey,
+                            authService.CURR_USER_STPRAGE_KEY,
                             currUser,
                         );
 

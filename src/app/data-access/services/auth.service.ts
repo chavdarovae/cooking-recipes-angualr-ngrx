@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ILoginUser, IRegisterUser, IUpdateUser, IUserRes } from '@app/utils';
 import { environment } from '@env/environment';
@@ -8,11 +8,12 @@ import { environment } from '@env/environment';
     providedIn: 'root',
 })
 export class AuthService {
+    // constant
+    private readonly AUTH_API_URL = environment.backendUrl + '/api/users';
+    public readonly CURR_USER_STPRAGE_KEY = 'currUser';
+
     // services
     private http = inject(HttpClient);
-
-    // auxiliary varibles
-    private AUTH_API_URL = environment.backendUrl + '/api/users';
 
     getOwnAccount(): Observable<IUserRes> {
         return this.http.get<IUserRes>(this.AUTH_API_URL + '/ownAccount');
