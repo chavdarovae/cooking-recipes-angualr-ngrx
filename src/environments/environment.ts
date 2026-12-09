@@ -1,5 +1,3 @@
-import { HttpBackend } from '@angular/common/http';
-
 export const environment = {
     backendUrl: 'https://cooking-recipes-nestjs.onrender.com',
 };
