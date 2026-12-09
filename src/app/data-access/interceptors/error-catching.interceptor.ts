@@ -9,7 +9,6 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError as throwErrorObservable } from 'rxjs';
 import { AlertService } from '../services/alert.service';
-import { AuthService } from '../services/auth.service';
 import { Store } from '@ngrx/store';
 
 export const errorCatchingInterceptor: HttpInterceptorFn = (
@@ -17,7 +16,7 @@ export const errorCatchingInterceptor: HttpInterceptorFn = (
     next: HttpHandlerFn,
 ) => {
     const alertService = inject(AlertService);
-    const authStore = inject(Store);
+    const store = inject(Store);
     const router = inject(Router);
 
     return next(request).pipe(
@@ -31,7 +30,7 @@ export const errorCatchingInterceptor: HttpInterceptorFn = (
                     });
                     break;
                 case 401:
-                    this.store.dispatch(authActions.selectCurrentUser(null));
+                    store.dispatch(authActions.setCurrUserAsGuest());
                     router.navigateByUrl('login');
                     break;
                 case 403:
