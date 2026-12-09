@@ -28,11 +28,7 @@ export class AboutComponent implements OnInit {
     protected store$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         isBackendResponsive: this.store.select(selectIsBackendResponsive),
-    }).pipe(
-        tap((res) => {
-            console.log(res);
-        }),
-    );
+    });
 
     ngOnInit(): void {
         // setTimeout(() => {

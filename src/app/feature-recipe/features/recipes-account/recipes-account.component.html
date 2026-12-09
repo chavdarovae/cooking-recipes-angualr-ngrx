@@ -1,0 +1,77 @@
+<div class="container">
+    @let storeData = storeData$ | async;
+    @let ownRecipeRes = storeData?.ownRecipesRes;
+
+    <h2>Personal data:</h2>
+
+    {{ currUser | json }}
+
+    @if (currUser) {
+        <form
+            #ownAccountForm="ngForm"
+            class="w100 pl-40 pr-40">
+            <div class="row row--no-wrap row--middle gap-30">
+                <rcp-input-field
+                    class="w-250"
+                    label="Username"
+                    modelName="usesrname"
+                    inpType="text"
+                    [minLength]="5"
+                    [isRequired]="true"
+                    [isDisabled]="!isEditMode()"
+                    [inpValue]="currUser.username"
+                    (onInpChanged)="currUser.username = $event"></rcp-input-field>
+
+                <rcp-input-field
+                    class="w-250"
+                    label="Email"
+                    modelName="email"
+                    inpType="text"
+                    [isDisabled]="!isEditMode()"
+                    [inpValue]="currUser.email"
+                    (onInpChanged)="currUser.email = $event"></rcp-input-field>
+
+                <rcp-input-select
+                    class="w-250"
+                    label="Role"
+                    modelName="role"
+                    [selectListEnum]="userRolesEnum"
+                    [isDisabled]="true"
+                    [inpValue]="currUser.role"></rcp-input-select>
+
+                @if (isEditMode()) {
+                    <button
+                        type="submit"
+                        class="accent ml-a"
+                        (click)="updateOwnAccount()"
+                        [disabled]="ownAccountForm.invalid || ownAccountForm.pristine">
+                        Update Account
+                    </button>
+                } @else {
+                    <button
+                        type="submit"
+                        class="accent ml-a"
+                        (click)="setCurrViewMode('edit')"
+                        [disabled]="isEditMode()">
+                        Edit Account
+                    </button>
+                }
+            </div>
+        </form>
+    }
+
+    @let recipeList = ownRecipeRes?.data;
+    @let metaData = ownRecipeRes?.metaData;
+    <h2>All my {{ metaData?.total }} recipes at a glance:</h2>
+
+    <div class="carousel">
+        @for (recipe of recipeList; track recipe.id) {
+            <img
+                [src]="recipe.image"
+                [alt]="recipe.title"
+                [routerLink]="['/recipes', recipe?.id]" />
+        } @empty {
+            <h5 class="row row--centered row--middle">You don't have any recipes yet!</h5>
+        }
+    </div>
+</div>

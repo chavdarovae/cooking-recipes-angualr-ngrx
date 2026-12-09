@@ -1,23 +1,51 @@
 import { Routes } from '@angular/router';
-import { RecipeListComponent } from './features/recipe-list/recipe-list.component';
-import { RecipeDetailComponent } from './features/recipe-detail/recipe-detail.component';
-import { RecipeCreateComponent } from './features/recipe-create/recipe-create.component';
+import { AuthGuard } from '@app/data-access';
 
 export const RECIPE_ROUTES: Routes = [
     {
         path: '',
-        component: RecipeListComponent,
+        loadComponent: () =>
+            import('./features/recipe-list/recipe-list.component').then(
+                (m) => m.RecipeListComponent,
+            ),
+    },
+    {
+        path: 'account',
+        loadComponent: () =>
+            import('./features/recipes-account/recipes-account.component').then(
+                (m) => m.RecipesAccountComponent,
+            ),
+        canActivate: [AuthGuard],
     },
     {
         path: 'create',
-        component: RecipeCreateComponent,
+        loadComponent: () =>
+            import('./features/recipe-create/recipe-create.component').then(
+                (m) => m.RecipeCreateComponent,
+            ),
+        canActivate: [AuthGuard],
+    },
+    {
+        path: 'account',
+        loadComponent: () =>
+            import('./features/recipes-account/recipes-account.component').then(
+                (m) => m.RecipesAccountComponent,
+            ),
+        // canActivate: [AuthGuard],
     },
     {
         path: ':id',
-        component: RecipeDetailComponent,
+        loadComponent: () =>
+            import('./features/recipe-detail/recipe-detail.component').then(
+                (m) => m.RecipeDetailComponent,
+            ),
     },
     {
         path: ':id/edit',
-        component: RecipeCreateComponent,
+        loadComponent: () =>
+            import('./features/recipe-create/recipe-create.component').then(
+                (m) => m.RecipeCreateComponent,
+            ),
+        canActivate: [AuthGuard],
     },
 ];

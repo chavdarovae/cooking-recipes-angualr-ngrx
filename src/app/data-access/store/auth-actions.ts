@@ -2,6 +2,7 @@ import {
     IBackendErrors,
     ILoginUser,
     IRegisterUser,
+    IUpdateUser,
     IUserRes,
 } from '@app/utils';
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
@@ -24,6 +25,10 @@ export const authActions = createActionGroup({
         logout: emptyProps(),
         logoutSuccess: emptyProps(),
         logoutFailure: props<{ errors: IBackendErrors }>(),
+
+        updateOwnAccount: props<{ user: IUpdateUser }>(),
+        updateOwnAccountSuccess: props<{ user: IUserRes }>(),
+        updateOwnAccountFailure: props<{ errors: IBackendErrors }>(),
 
         isBackendResponsive: props<{ isResponsive: boolean }>(),
     },
