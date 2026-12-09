@@ -10,7 +10,16 @@ import {
     selectIsBackendResponsive,
     selectIsLoading,
 } from '@app/data-access';
-import { combineLatest, tap } from 'rxjs';
+import {
+    combineLatest,
+    delay,
+    distinctUntilChanged,
+    filter,
+    map,
+    Subject,
+    take,
+    takeUntil,
+} from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 
 @Component({
@@ -30,11 +39,25 @@ export class AboutComponent implements OnInit {
         isBackendResponsive: this.store.select(selectIsBackendResponsive),
     });
 
+    private readonly destroy$ = new Subject<void>();
+
     ngOnInit(): void {
-        // setTimeout(() => {
-        //     if (!this.store.select(selectIsBackendResponsive)) {
-        //         this.store.dispatch(authActions.getOwnAccount());
-        //     }
-        // }, 60000);
+        this.store$
+            .pipe(
+                map(({ isBackendResponsive }) => isBackendResponsive),
+                distinctUntilChanged(),
+                filter((responsive: boolean) => !responsive),
+                delay(60000),
+                take(1),
+                takeUntil(this.destroy$),
+            )
+            .subscribe(() => {
+                this.store.dispatch(authActions.getOwnAccount());
+            });
+    }
+
+    ngOnDestroy(): void {
+        this.destroy$.next();
+        this.destroy$.complete();
     }
 }

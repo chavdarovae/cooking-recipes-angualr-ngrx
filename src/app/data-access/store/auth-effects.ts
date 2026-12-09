@@ -208,3 +208,37 @@ export const redirectEffectAftergetLogoutSuccess = createEffect(
     },
     { functional: true, dispatch: false },
 );
+
+export const updateOwnaccountEffect = createEffect(
+    (
+        actions$ = inject(Actions),
+        authService = inject(AuthService),
+        persistantService = inject(PersistantService),
+    ) => {
+        return actions$.pipe(
+            ofType(authActions.updateOwnAccount),
+            switchMap(({ user }) => {
+                return authService.updateOwnAccount(user).pipe(
+                    map((currUser: IUserRes) => {
+                        persistantService.setToLocalStorage(
+                            authService.currUserSotrageKey,
+                            currUser,
+                        );
+
+                        return authActions.updateOwnAccountSuccess({
+                            user: currUser,
+                        });
+                    }),
+                    catchError((err: HttpErrorResponse) => {
+                        return of(
+                            authActions.updateOwnAccountFailure({
+                                errors: err?.error?.errors,
+                            }),
+                        );
+                    }),
+                );
+            }),
+        );
+    },
+    { functional: true },
+);

@@ -5,6 +5,7 @@ import {
     CURR_USER_STPRAGE_KEY,
     ILoginUser,
     IRegisterUser,
+    IUpdateUser,
     IUserRes,
 } from '@app/utils';
 import { environment } from '@env/environment';
@@ -33,6 +34,13 @@ export class AuthService {
 
     getOwnAccount(): Observable<IUserRes> {
         return this.http.get<IUserRes>(this.authApiUrl + '/ownAccount');
+    }
+
+    updateOwnAccount(ownAccount: IUpdateUser): Observable<IUserRes> {
+        return this.http.put<IUserRes>(
+            this.authApiUrl + '/ownAccount',
+            ownAccount,
+        );
     }
 
     register(registerData: IRegisterUser): Observable<IUserRes> {

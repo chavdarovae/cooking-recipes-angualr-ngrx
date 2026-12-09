@@ -118,7 +118,7 @@
                 <ol>
                     <li>
                         <strong>App Load:</strong>
-                        Triggers an initial session check against the NestJS backend during startup.
+                        Dispatches an initialization action on startup to trigger a session check via NgRx Effects against the NestJS backend.
                     </li>
                     <li>
                         <strong>Session Status:</strong>
@@ -126,11 +126,11 @@
                     </li>
                     <li>
                         <strong>Login / Registration:</strong>
-                        Updates user signals inside the auth store/service upon success and redirects to the catalog.
+                        Dispatches auth actions that persist user state in the NgRx Store upon success and trigger navigation to the catalog.
                     </li>
                     <li>
                         <strong>Logout:</strong>
-                        Clears session signals, revokes server cookies, and resets role to
+                        Dispatches logout actions to reset auth slice state, revoke server cookies, and revert role access to
                         <code>GUEST</code>
                         .
                     </li>
@@ -142,19 +142,15 @@
                 <ul>
                     <li>
                         <strong>State Management:</strong>
-                        Managed via
-                        <code>AuthStore</code>
-                        and
+                        Managed centrally via
+                        <strong>NgRx Store</strong>
+                        (actions, reducers, memoized selectors, and effects) alongside standard
                         <code>{{ '@Injectable()' }}</code>
-                        services using Angular
-                        <code>signal()</code>
-                        and
-                        <code>computed()</code>
-                        state.
+                        services.
                     </li>
                     <li>
                         <strong>Initial State &amp; Refresh:</strong>
-                        Session cookies verify active credentials and restore the user profile seamlessly on refresh.
+                        Session cookies verify active credentials and rehydrate the user slice in the store seamlessly on refresh.
                     </li>
                 </ul>
             </div>
@@ -167,7 +163,11 @@
                     <strong>Role-Based Protection:</strong>
                     Uses functional route guards (
                     <code>CanActivateFn</code>
-                    ) to evaluate permissions against the active user signal before activating routes.
+                    ) selecting active user permissions from the NgRx Store (via
+                    <code>store.select(...)</code>
+                    or
+                    <code>selectSignal(...)</code>
+                    ) before activating routes.
                 </li>
                 <li>
                     <strong>Immutable Constants:</strong>
@@ -189,13 +189,13 @@
                     <code>{{ '@for' }}</code>
                     and
                     <code>{{ '@if' }}</code>
-                    , featuring reactive typeahead search and pagination filters.
+                    , driven by store selectors, reactive typeahead search, and pagination filters.
                 </li>
                 <li>
                     <strong>Details Page:</strong>
                     Extracts IDs from route parameters (
                     <code>:id</code>
-                    ) to fetch and display complete entity information.
+                    ) to dispatch load actions and select complete entity details from the store.
                 </li>
             </ul>
         </section>
@@ -216,21 +216,21 @@
             <ul>
                 <li>
                     <strong>Create (POST):</strong>
-                    Validated submission of forms through domain services and
+                    Dispatches create actions handled by NgRx Effects delegating validated form payloads to domain services and
                     <code>HttpClient</code>
                     .
                 </li>
                 <li>
                     <strong>Read (GET):</strong>
-                    Reactive collection and single-record loading backed by signals and RxJS streams.
+                    Reactive collection and single-record loading orchestrated through NgRx Effects, RxJS streams, and memoized selectors.
                 </li>
                 <li>
                     <strong>Update (PUT/PATCH):</strong>
-                    Immediate signal state updates upon successful record modification.
+                    Immutable reducer state updates dispatched upon successful record modification in backend effects.
                 </li>
                 <li>
                     <strong>Delete:</strong>
-                    Confirmation dialogs removing records and updating list signals dynamically.
+                    Confirmation dialogs dispatching delete actions that remove records from the store slice dynamically.
                 </li>
             </ul>
         </section>
@@ -273,12 +273,12 @@
                     .
                 </li>
                 <li>
-                    <strong>SignalStore &amp; Services:</strong>
-                    State and actions organized through
-                    <code>signalStore</code>
-                    and
+                    <strong>NgRx Store &amp; Services:</strong>
+                    Global state and side effects organized through
+                    <strong>NgRx Store</strong>
+                    (actions, reducers, selectors, effects) paired with standard
                     <code>{{ '@Injectable()' }}</code>
-                    services with signal-backed state instead of context wrappers.
+                    services for API and UI logic.
                 </li>
                 <li>
                     <strong>Styling:</strong>
@@ -316,11 +316,11 @@
             <ul>
                 <li>
                     <strong>Authentication Errors:</strong>
-                    Managed via a signal-backed alert service displaying toast notifications.
+                    Captured in NgRx Effects and surfaced via an alert service displaying toast notifications.
                 </li>
                 <li>
                     <strong>Network Errors:</strong>
-                    Captured by HTTP interceptors and service error handling with status-aware feedback.
+                    Handled by HTTP interceptors and effect error actions with status-aware user feedback.
                 </li>
                 <li>
                     <strong>Fallback States:</strong>

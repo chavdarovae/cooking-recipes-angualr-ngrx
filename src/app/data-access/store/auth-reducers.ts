@@ -66,6 +66,23 @@ export const authFeature = createFeature({
             validatonErrors: action.errors,
         })),
 
+        // updateOwnaccount actions
+        on(authActions.updateOwnAccount, (state) => ({
+            ...state,
+            isSubmitting: true,
+            validatonErrors: null,
+        })),
+        on(authActions.updateOwnAccountSuccess, (state, action) => ({
+            ...state,
+            isSubmitting: false,
+            currentUser: action.user,
+        })),
+        on(authActions.updateOwnAccountFailure, (state, action) => ({
+            ...state,
+            isSubmitting: false,
+            validatonErrors: action.errors,
+        })),
+
         // logout actions
         on(authActions.logout, (state) => ({
             ...state,
@@ -84,15 +101,10 @@ export const authFeature = createFeature({
         })),
 
         // backend activity
-        on(authActions.isBackendResponsive, (state, action) => {
-            console.log(action);
-
-            return {
-                ...state,
-                isBackendResponsive: action.isResponsive,
-            };
-        }),
-
+        on(authActions.isBackendResponsive, (state, action) => ({
+            ...state,
+            isBackendResponsive: action.isResponsive,
+        })),
         // router navigation
         on(routerNavigationAction, (state) => ({
             ...state,
