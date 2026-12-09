@@ -31,5 +31,7 @@ export const authActions = createActionGroup({
         updateOwnAccountFailure: props<{ errors: IBackendErrors }>(),
 
         isBackendResponsive: props<{ isResponsive: boolean }>(),
+
+        setCurrUserAsGuest: emptyProps(),
     },
 });

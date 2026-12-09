@@ -1,3 +1,4 @@
+import { authActions, selectCurrentUser } from '@app/data-access';
 import {
     HttpErrorResponse,
     HttpHandlerFn,
@@ -9,13 +10,14 @@ import { Router } from '@angular/router';
 import { catchError, throwError as throwErrorObservable } from 'rxjs';
 import { AlertService } from '../services/alert.service';
 import { AuthService } from '../services/auth.service';
+import { Store } from '@ngrx/store';
 
 export const errorCatchingInterceptor: HttpInterceptorFn = (
     request: HttpRequest<unknown>,
     next: HttpHandlerFn,
 ) => {
     const alertService = inject(AlertService);
-    const authService = inject(AuthService);
+    const authStore = inject(Store);
     const router = inject(Router);
 
     return next(request).pipe(
@@ -29,7 +31,7 @@ export const errorCatchingInterceptor: HttpInterceptorFn = (
                     });
                     break;
                 case 401:
-                    authService.setCurrUserAsGuest();
+                    this.store.dispatch(authActions.selectCurrentUser(null));
                     router.navigateByUrl('login');
                     break;
                 case 403:

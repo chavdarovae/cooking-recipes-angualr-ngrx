@@ -105,6 +105,13 @@ export const authFeature = createFeature({
             ...state,
             isBackendResponsive: action.isResponsive,
         })),
+
+        // set user as guest
+        on(authActions.setCurrUserAsGuest, (state) => ({
+            ...state,
+            currentUser: null,
+        })),
+
         // router navigation
         on(routerNavigationAction, (state) => ({
             ...state,
