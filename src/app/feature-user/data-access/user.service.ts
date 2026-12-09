@@ -7,7 +7,7 @@ import {
     IUserRes,
     UtilService,
 } from '@app/utils';
-import { environment } from '@env/environment.development';
+import { environment } from '@env/environment';
 import { IUserQuery } from '../utils/user.interfaces';
 import { Observable } from 'rxjs';
 
