@@ -1,11 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    inject,
+    signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
 import { InputFieldComponent, InputTextareaComponent } from '@app/ui';
-import { IRecipe } from '@app/feature-recipe/utils/recipe.interface';
-import { RecipeCreateItem } from '@app/feature-recipe/utils/recipe.models';
+import { RecipeCreateEditModel } from '@app/feature-recipe/utils/recipe.models';
 import { Store } from '@ngrx/store';
 import { combineLatest, tap } from 'rxjs';
 import {
@@ -18,9 +22,10 @@ type RecipeUserInteractionType = 'create' | 'update';
 
 @Component({
     selector: 'app-recipe-create',
-    standalone: true,
     templateUrl: './recipe-create.component.html',
     styleUrl: './recipe-create.component.scss',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -32,31 +37,36 @@ type RecipeUserInteractionType = 'create' | 'update';
 export class RecipeCreateComponent {
     private store = inject(Store);
 
-    // main entity
-    currRecipe!: IRecipe | RecipeCreateItem;
-    allowedAction!: RecipeUserInteractionType;
-    data$ = combineLatest({
+    // state
+    protected currRecipe!: RecipeCreateEditModel;
+    protected currMode = signal<RecipeUserInteractionType>('create');
+
+    // store state
+    protected data$ = combineLatest({
         isLoading: this.store.select(selectIsLoading),
         recipe: this.store.select(selectRecipe),
     }).pipe(
         tap((data) => {
-            this.currRecipe = data.recipe
-                ? { ...data.recipe }
-                : new RecipeCreateItem();
-            this.allowedAction = (this.currRecipe as IRecipe)?._id
-                ? 'update'
-                : 'create';
+            this.currRecipe = new RecipeCreateEditModel(data.recipe);
+            this.currMode.set(this.currRecipe?.id ? 'update' : 'create');
         }),
     );
 
-    onSubmit(action: RecipeUserInteractionType) {
-        const recipe = { ...this.currRecipe };
+    protected onSubmit(action: RecipeUserInteractionType) {
         switch (action) {
             case 'update':
-                this.store.dispatch(recipeActions.updateRecipeById({ recipe }));
+                this.store.dispatch(
+                    recipeActions.updateRecipeById({
+                        recipe: this.currRecipe.toUpdateDTO(),
+                    }),
+                );
                 break;
             case 'create':
-                this.store.dispatch(recipeActions.createRecipe({ recipe }));
+                this.store.dispatch(
+                    recipeActions.createRecipe({
+                        recipe: this.currRecipe.toCreateDTO(),
+                    }),
+                );
                 break;
         }
     }

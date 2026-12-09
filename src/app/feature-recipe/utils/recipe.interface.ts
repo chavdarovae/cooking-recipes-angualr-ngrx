@@ -1,31 +1,23 @@
-import { IBackendErrors } from '@app/utils';
+import { IBackendErrors, IGenericListRes } from '@app/utils';
 
 export interface IRecipeState {
     isLoading: boolean;
     validatonErrors: IBackendErrors | null;
-    recipeList: IRecipe[] | null;
-    recipe: IRecipe | null;
+    recipeList: IRecipeRes[] | null;
+    recipeListRes: IGenericListRes<IRecipeRes> | null;
+    recipe: IRecipeRes | null;
 }
 
-export interface ICreateRecipe {
+export interface IRecipeRes {
+    id?: string;
     title: string;
     ingredients: string;
     instructions: string;
     description: string;
     image: string;
-    recommendList?: { _id: string }[];
-}
-
-export interface IUpdateRecipe extends ICreateRecipe {
-    _id?: string;
-}
-
-export interface IRecipe extends ICreateRecipe {
-    _id?: string;
     owner: string;
+    recommendList?: string[];
 }
 
-export interface IRecipeQuery {
-    search?: string;
-    owner?: string;
-}
+export type ICreateRecipe = Omit<IRecipeRes, 'id' | 'owner'>;
+export type IUpdateRecipe = Omit<IRecipeRes, 'owner'>;

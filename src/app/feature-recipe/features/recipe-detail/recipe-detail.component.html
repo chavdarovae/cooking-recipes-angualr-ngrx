@@ -1,6 +1,6 @@
-@if (data$ | async; as data) {
+@if (store$ | async; as storeData) {
     <div class="container">
-        @if (data?.recipe; as selectedRecipe) {
+        @if (storeData?.recipe; as selectedRecipe) {
             <article class="recipe">
                 <h2>{{ selectedRecipe?.title }}</h2>
 
@@ -30,14 +30,14 @@
                     <hr />
 
                     <div class="row row--no-wrap row--space-btw w100 mt-20">
-                        @if (data?.currUser?._id === selectedRecipe?.owner) {
+                        @if (storeData?.currUser?.id === selectedRecipe?.owner) {
                             <button
                                 class="danger"
                                 (click)="modifyEntity('deleteDialog')">
                                 Delete
                             </button>
                             <button
-                                [routerLink]="['/recipes/' + selectedRecipe?._id + '/edit']"
+                                [routerLink]="['/recipes/' + selectedRecipe?.id + '/edit']"
                                 [state]="{ recipe: selectedRecipe }">
                                 Edit
                             </button>

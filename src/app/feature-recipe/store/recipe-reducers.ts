@@ -7,6 +7,7 @@ const initalState: IRecipeState = {
     isLoading: false,
     validatonErrors: null,
     recipeList: null,
+    recipeListRes: null,
     recipe: null,
 };
 
@@ -21,7 +22,7 @@ const recipeFeature = createFeature({
         on(recipeActions.getAllRecipesSuccess, (state, action) => ({
             ...state,
             isLoading: false,
-            recipeList: action.recipeList,
+            recipeListRes: action.recipeListRes,
         })),
         on(recipeActions.getAllRecipesFailure, (state, action) => ({
             ...state,
@@ -125,6 +126,7 @@ export const {
     reducer: recipeReducer,
     selectIsLoading,
     selectRecipeList,
+    selectRecipeListRes,
     selectRecipe,
     selectValidatonErrors,
 } = recipeFeature;

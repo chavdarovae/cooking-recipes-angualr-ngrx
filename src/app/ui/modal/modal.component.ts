@@ -1,20 +1,30 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+    ChangeDetectionStrategy,
+    Component,
+    input,
+    model,
+    output,
+} from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
     selector: 'app-modal',
-    standalone: true,
     templateUrl: './modal.component.html',
     styleUrl: './modal.component.scss',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [RouterModule],
 })
 export class ModalComponent {
-    @Input() entity!: string;
-    @Input() show: boolean = false;
-    @Output() close = new EventEmitter<boolean>();
+    // inputs
+    readonly entity = input<string>();
+    readonly show = model<boolean>(false);
 
-    onClose(confirmation?: boolean) {
+    // outputs
+    readonly close = output<boolean>();
+
+    protected onClose(confirmation?: boolean) {
         this.close.emit(!!confirmation);
-        this.show = false;
+        this.show.set(false);
     }
 }

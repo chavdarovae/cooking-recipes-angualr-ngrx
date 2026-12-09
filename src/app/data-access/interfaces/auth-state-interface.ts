@@ -1,8 +1,9 @@
-import { IBackendErrors, IUser } from '@app/utils';
+import { IBackendErrors, IUserRes } from '@app/utils';
 
 export interface IAuthStateInterface {
     isSubmitting: boolean;
-    currentUser: IUser | null | undefined;
+    currentUser: IUserRes | null | undefined;
     isLoading: boolean;
     validatonErrors: IBackendErrors | null;
+    isBackendResponsive: boolean;
 }

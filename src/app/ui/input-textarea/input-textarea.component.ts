@@ -20,7 +20,9 @@ import {
 } from 'rxjs';
 
 @Component({
-    selector: 'clt-input-textarea',
+    selector: 'rcp-input-textarea',
+    styleUrl: './input-textarea.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [FormsModule, TitleCasePipe],
     viewProviders: [
@@ -30,15 +32,13 @@ import {
         },
     ],
     templateUrl: './input-textarea.component.html',
-    styleUrl: './input-textarea.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputTextareaComponent implements AfterViewInit {
+    @Input() inpValue!: string | undefined;
     @Input() isTypeAhead!: boolean;
     @Input() isDisabled!: boolean;
     @Input() label!: string;
     @Input() modelName!: string;
-    @Input() inpValue!: string;
     @Input() isRequired!: boolean;
     @Input() minLength!: number;
     @Input() maxLength!: number;

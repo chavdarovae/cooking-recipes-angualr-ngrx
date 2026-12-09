@@ -3,9 +3,10 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
     CURR_USER_STPRAGE_KEY,
-    ICreateUser,
     ILoginUser,
-    IUser,
+    IRegisterUser,
+    IUpdateUser,
+    IUserRes,
 } from '@app/utils';
 import { environment } from '@env/environment';
 
@@ -17,7 +18,7 @@ export class AuthService {
     private http = inject(HttpClient);
 
     // main entity
-    private currUser = signal<IUser | null | undefined>(undefined);
+    private currUser = signal<IUserRes | null | undefined>(undefined);
     currUserSig = computed(() => this.currUser());
     currUserSotrageKey = CURR_USER_STPRAGE_KEY;
 
@@ -31,19 +32,26 @@ export class AuthService {
         this.setCurrUser(storedCurrUser);
     }
 
-    getOwnAccount(): Observable<IUser> {
-        return this.http.get<IUser>(this.authApiUrl + '/ownAccount');
+    getOwnAccount(): Observable<IUserRes> {
+        return this.http.get<IUserRes>(this.authApiUrl + '/ownAccount');
     }
 
-    register(registerData: ICreateUser): Observable<IUser> {
-        return this.http.post<IUser>(
+    updateOwnAccount(ownAccount: IUpdateUser): Observable<IUserRes> {
+        return this.http.put<IUserRes>(
+            this.authApiUrl + '/ownAccount',
+            ownAccount,
+        );
+    }
+
+    register(registerData: IRegisterUser): Observable<IUserRes> {
+        return this.http.post<IUserRes>(
             this.authApiUrl + '/register',
             registerData,
         );
     }
 
-    login(loginData: ILoginUser): Observable<IUser> {
-        return this.http.post<IUser>(this.authApiUrl + '/login', loginData);
+    login(loginData: ILoginUser): Observable<IUserRes> {
+        return this.http.post<IUserRes>(this.authApiUrl + '/login', loginData);
     }
 
     logout(): Observable<null> {
@@ -54,7 +62,7 @@ export class AuthService {
         this.setCurrUser(null);
     }
 
-    setCurrUser(user: IUser | null) {
+    setCurrUser(user: IUserRes | null) {
         this.currUser.set(user);
         localStorage.setItem(this.currUserSotrageKey, JSON.stringify(user));
     }
